@@ -21,6 +21,7 @@
     --color-txt-main-hover: #000000;   /* Hover on default text */
     --color-txt-light: #767676;  /* Lighter text and placeholder */
     --color-txt-invalid: #a9a9a9;  /* Even lighter text for invalid settings */
+    --color-txt-error: #ff505e;
     --color-bg-invalid: #e1e6e9;
 
     --color-border-active: #4d90fe;
@@ -99,7 +100,7 @@ h2, h3, h4 {
 
 /* Error highlighting */
 .Error {
-    color: #ff505e !important;
+    color: var(--color-txt-error) !important;
 }
 
 .MessageBox {
@@ -130,7 +131,7 @@ i.fa, .CallForAction span i.fa-download, .CallForAction span i.fa-upload, div.In
 .Header .WidgetAction.Settings a:hover:not(.Disabled) i.fa.fa-cog, .Header .WidgetAction.Refresh a:hover:not(.Disabled) i.fa.fa-refresh,
 .Header .WidgetAction.Close a:hover:not(.Disabled) i.fa.fa-times, button:hover:not(.Disabled):not(.Primary) > span > i.fa,
 .Header .WidgetAction a:hover:not(.Disabled) i.fa.fa-download, a:hover:not(.Disabled) > span > i.fa, i.fa:hover,
-a#ArticleViewSettings:hover > i.fa.fa-cog, #ArticleItems a:hover:not(.Disabled) i.fa.fa-info, .RateButton:hover i.fa-star-o {
+a#ArticleViewSettings:hover > i.fa.fa-cog, #ArticleItems a:hover:not(.Disabled) i.fa.fa-info {
     color: var(--color-icon-light) !important;
 }
 
@@ -367,10 +368,6 @@ body.Visible-ScreenXL #ToolBar li.UserAvatar div a:hover {
     background: repeating-linear-gradient(120deg, var(--color-bg-field), var(--color-bg-field) 10px, var(--color-theme) 10px, var(--color-theme) 20px);
     margin-top: 10px;
     margin-left: 3px;
-}
-
-#Dashboard0250-TicketStats {
-    margin-left: -10px;
 }
 
 /* Widgets */
@@ -1846,7 +1843,7 @@ ul#ProcessElements li.AccordionElement h2 {
 
 .fc button {
     background: var(--color-bg-light) !important;
-    border: 1px transparent !important;
+    border: 1px solid transparent !important;
     border-radius: var(--border-radius) !important;
     text-shadow: none !important;
 }

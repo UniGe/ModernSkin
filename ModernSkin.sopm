@@ -4,27 +4,35 @@
 	<!ENTITY internal_name "ModernSkin">
 	<!ENTITY description_en "A modern and flat agent skin by Efflux.">
 	<!ENTITY description_de "Ein moderner Agenten-Skin von Efflux.">
+	<!ENTITY description_it "Un tema moderno minimale per l'interfaccia operatore, realizzato da Efflux.">
 	<!ENTITY database_en "<![CDATA[<li><i>None</i></li>]]>">
 	<!ENTITY database_de "<![CDATA[<li><i>Keine</i></li>]]>">
+	<!ENTITY database_it "<![CDATA[<li><i>Nessuna</i></li>]]>">
 	<!ENTITY database_uninstall_en "<![CDATA[<li><i>None</i></li>]]>">
 	<!ENTITY database_uninstall_de "<![CDATA[<li><i>Keine</i></li>]]>">
+	<!ENTITY database_uninstall_it "<![CDATA[<li><i>Nessuna</i></li>]]>">
 	<!ENTITY deployment_en "<![CDATA[<ul><li>Change your logo under <strong>AgentLogoCustom###ModernSkin</strong></li><li>To make this the default skin for agents: change 'default' to 'ModernSkin' under <strong>Loader::Agent::DefaultSelectedSkin</strong></li></ul>]]>">
 	<!ENTITY deployment_de "<![CDATA[<ul><li>Ändern Sie Ihr Logo unter <strong>AgentLogoCustom###ModernSkin</strong></li><li>Um diesen Skin zum Standard-Skin zu machen: ändern Sie 'default' zu 'ModernSkin' unter <strong>Loader::Agent::DefaultSelectedSkin</strong></li></ul>]]>">
+	<!ENTITY deployment_it "<![CDATA[<ul><li>Modificare il logo tramite <strong>AgentLogoCustom###ModernSkin</strong></li><li>Per impostare questo tema come predefinito per gli operatori, cambiare 'default' in 'ModernSkin' in <strong>Loader::Agent::DefaultSelectedSkin</strong></li></ul>]]>">
 	<!ENTITY uninstall_en "<![CDATA[<li>Nothing. The setting Loader::Agent::DefaultSelectedSkin will be reset if 'ModernSkin' was selected.</li>]]>">
 	<!ENTITY uninstall_de "<![CDATA[<li>Nichts. Die Einstellung Loader::Agent::DefaultSelectedSkin wird zurückgesetzt, wenn sie auf 'ModernSkin' stand.</li>]]>">
+	<!ENTITY uninstall_it "<![CDATA[<li>Nessuna operazione. Se era selezionato 'ModernSkin', l'impostazione Loader::Agent::DefaultSelectedSkin verrà ripristinata.</li>]]>">
 	<!ENTITY feedback_en "<![CDATA[Help us improve this add-ons by writing a review, reporting a bug, or submitting a feature request on the <a href='https://portal.efflux.de/' target='_blank'><strong>Customer Portal</strong></a>.]]>">
 	<!ENTITY feedback_de "<![CDATA[Helfen Sie uns dieses Add-on zu verbessern, indem Sie im <a href='https://portal.efflux.de/' target='_blank'><strong>Kundenportal</strong></a> eine Rezession schreiben, einen Fehler melden oder einen Feature-Request einreichen.]]>">
+	<!ENTITY feedback_it "<![CDATA[Per contribuire al progetto originale, è possibile inviare recensioni, segnalazioni o richieste di funzionalità tramite il <a href='https://portal.efflux.de/' target='_blank'><strong>portale clienti</strong></a>.]]>">
 	<!ENTITY css ".IntroInstall { color: #666666; background-color: #f5f5f5 !important; } .IntroInstall h2 { font-size: 2em; text-align: center } .IntroInstall h2 span { border-bottom: 1px solid #028b8b } span.CreatedAndMaintained { font-size: 0.8em }">
 ]>
-<otrs_package version="1.0">
+<otrs_package version="1.1">
 	<Name>&internal_name;</Name>
-	<Version>6.0.7</Version>
-	<Framework>6.0.x</Framework>
+	<Version>6.5.0</Version>
+	<Framework>6.5.x</Framework>
 	<Vendor>Efflux GmbH</Vendor>
 	<URL>https://efflux.de/</URL>
 	<License>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</License>
 	<Description Lang="en">&description_en;</Description>
 	<Description Lang="de">&description_de;</Description>
+	<Description Lang="it">&description_it;</Description>
+	<ChangeLog Version="6.5.0" Date="2026-12-05">Ported to Znuny 6.5 by Università di Genova. Updated the default logo, improved uninstall handling, removed obsolete CSS rules and added Italian translations.</ChangeLog>
 	<ChangeLog Version="6.0.7" Date="2021-11-29">Fixed Statistics Preview and made errors more visible.</ChangeLog>
 	<ChangeLog Version="6.0.6" Date="2021-07-13">Changed color of invalid fields, better design for DnD areas and some minor changes.</ChangeLog>
 	<ChangeLog Version="6.0.5" Date="2021-07-12">Minor changes to the last version.</ChangeLog>
@@ -34,6 +42,7 @@
 	<ChangeLog Version="6.0.1" Date="2019-08-31">Release for OTRS 6.</ChangeLog>
 	<Filelist>
 		<File Permission="660" Location="Kernel/Config/Files/XML/ModernSkin.xml"/>
+		<File Permission="660" Location="Kernel/Language/it_ModernSkin.pm"/>
 		<File Permission="660" Location="var/httpd/htdocs/skins/Agent/ModernSkin/css/Core.Default.css"/>
 	</Filelist>
 	<IntroInstall Type="post" Title="&internal_name; installed" Lang="en"><![CDATA[
@@ -47,7 +56,7 @@
 		<ul>]]>&deployment_en;<![CDATA[</ul><br><br>
 		<p>]]>&feedback_en;<![CDATA[</p><br>
 		<p><a href='https://efflux.de/en/' target='_blank'><img alt='Efflux Logo' src=']]>&efflux_logo;<![CDATA['></a></p>
-		<span class='CreatedAndMaintained'>Created and provided by Efflux GmbH</span>
+		<span class='CreatedAndMaintained'>Created and provided by Efflux GmbH. Adapted for Znuny 6.5 and extended with Italian translations by Università di Genova.</span>
 	]]></IntroInstall>
 	<IntroInstall Type="post" Title="&internal_name; installiert" Lang="de"><![CDATA[
 		<style>]]>&css;<![CDATA[</style>
@@ -60,7 +69,20 @@
 		<ul>]]>&deployment_de;<![CDATA[</ul><br><br>
 		<p>]]>&feedback_de;<![CDATA[</p><br>
 		<p><a href='https://efflux.de/' target='_blank'><img alt='Efflux Logo' src=']]>&efflux_logo;<![CDATA['></a></p>
-		<span class='CreatedAndMaintained'>Erstellt und bereitgestellt von Efflux GmbH</span>
+		<span class='CreatedAndMaintained'>Erstellt und bereitgestellt von Efflux GmbH. Anpassung für Znuny 6.5 und italienische Übersetzung durch die Università di Genova.</span>
+	]]></IntroInstall>
+	<IntroInstall Type="post" Title="&internal_name; installato" Lang="it"><![CDATA[
+		<style>]]>&css;<![CDATA[</style>
+		<h2><span>Il componente aggiuntivo <strong>]]>&internal_name;<![CDATA[</strong> è stato installato correttamente</span></h2><br>
+		<strong>Funzionalità</strong><br>
+		<p>]]>&description_it;<![CDATA[</p><br>
+		<strong>Modifiche al database</strong>
+		<ul>]]>&database_it;<![CDATA[</ul><br>
+		<strong>Operazioni da eseguire prima dell'utilizzo</strong>
+		<ul>]]>&deployment_it;<![CDATA[</ul><br><br>
+		<p>]]>&feedback_it;<![CDATA[</p><br>
+		<p><a href='https://efflux.de/' target='_blank'><img alt='Logo Efflux' src=']]>&efflux_logo;<![CDATA['></a></p>
+		<span class='CreatedAndMaintained'>Creato e distribuito da Efflux GmbH. Adattamento per Znuny 6.5 e traduzione italiana a cura dell'Università di Genova.</span>
 	]]></IntroInstall>
 	<IntroUninstall Type="pre" Title="&internal_name; uninstall" Lang="en"><![CDATA[
 		<style>]]>&css;<![CDATA[</style>
@@ -71,7 +93,7 @@
 		<ul>]]>&uninstall_en;<![CDATA[</ul><br><br>
 		<p>]]>&feedback_en;<![CDATA[</p><br>
 		<p><a href='https://efflux.de/en/' target='_blank'><img alt='Efflux Logo' src=']]>&efflux_logo;<![CDATA['></a></p>
-		<span class='CreatedAndMaintained'>Created and provided by Efflux GmbH</span>
+		<span class='CreatedAndMaintained'>Created and provided by Efflux GmbH. Adapted for Znuny 6.5 and extended with Italian translations by Università di Genova.</span>
 	]]></IntroUninstall>
 	<IntroUninstall Type="pre" Title="&internal_name; deinstallieren" Lang="de"><![CDATA[
 		<style>]]>&css;<![CDATA[</style>
@@ -82,38 +104,59 @@
 		<ul>]]>&uninstall_de;<![CDATA[</ul><br><br>
 		<p>]]>&feedback_de;<![CDATA[</p><br>
 		<p><a href='https://efflux.de/' target='_blank'><img alt='Efflux Logo' src=']]>&efflux_logo;<![CDATA['></a></p>
-		<span class='CreatedAndMaintained'>Erstellt und bereitgestellt von Efflux GmbH</span>
+		<span class='CreatedAndMaintained'>Erstellt und bereitgestellt von Efflux GmbH. Anpassung für Znuny 6.5 und italienische Übersetzung durch die Università di Genova.</span>
+	]]></IntroUninstall>
+	<IntroUninstall Type="pre" Title="Disinstallazione di &internal_name;" Lang="it"><![CDATA[
+		<style>]]>&css;<![CDATA[</style>
+		<h2><span>Disinstallare il componente aggiuntivo <strong>]]>&internal_name;<![CDATA[</strong>?</span></h2><br>
+		<strong>Modifiche al database</strong>
+		<ul>]]>&database_uninstall_it;<![CDATA[</ul><br>
+		<strong>Operazioni successive alla disinstallazione</strong>
+		<ul>]]>&uninstall_it;<![CDATA[</ul><br><br>
+		<p>]]>&feedback_it;<![CDATA[</p><br>
+		<p><a href='https://efflux.de/' target='_blank'><img alt='Logo Efflux' src=']]>&efflux_logo;<![CDATA['></a></p>
+		<span class='CreatedAndMaintained'>Creato e distribuito da Efflux GmbH. Adattamento per Znuny 6.5 e traduzione italiana a cura dell'Università di Genova.</span>
 	]]></IntroUninstall>
 	<CodeUninstall Type="pre"><![CDATA[
 		# Remove DefaultSelectedSkin if set to 'ModernSkin'.
 		my $ConfigObject = $Kernel::OM->Get('Kernel::Config');
 		my $CurrentSkin = $ConfigObject->Get('Loader::Agent::DefaultSelectedSkin');
-		if ($CurrentSkin eq 'ModernSkin') {
+		if ( defined $CurrentSkin && $CurrentSkin eq 'ModernSkin' ) {
 			my $SysConfigObject = $Kernel::OM->Get('Kernel::System::SysConfig');
 			my %Setting = $SysConfigObject->SettingGet(
 				Name    => 'Loader::Agent::DefaultSelectedSkin',
-				Default => 1
+				Default => 1,
 			);
-			my $ExclusiveLockGUID = $SysConfigObject->SettingLock(
-				UserID => 1,
-				Force  => 1,
-				DefaultID => $Setting{DefaultID}
-			);
-			$SysConfigObject->SettingReset(
-				Name => 'Loader::Agent::DefaultSelectedSkin', 
-				UserID => 1, 
-				ExclusiveLockGUID => $ExclusiveLockGUID
-			);
-			$SysConfigObject->SettingUnlock(
-				UserID    => 1,
-				DefaultID => $Setting{DefaultID}
-			);
-			$SysConfigObject->ConfigurationDeploy(
-				Comments      => "ModernSkin reset on uninstall.",
-				UserID        => 1,
-				Force         => 1,
-				DirtySettings => ['Loader::Agent::DefaultSelectedSkin']
-			);
+
+			if ( $Setting{DefaultID} ) {
+				my $ExclusiveLockGUID = $SysConfigObject->SettingLock(
+					UserID    => 1,
+					Force     => 1,
+					DefaultID => $Setting{DefaultID},
+				);
+
+				if ($ExclusiveLockGUID) {
+					my $Reset = $SysConfigObject->SettingReset(
+						Name              => 'Loader::Agent::DefaultSelectedSkin',
+						UserID            => 1,
+						ExclusiveLockGUID => $ExclusiveLockGUID,
+					);
+
+					$SysConfigObject->SettingUnlock(
+						UserID    => 1,
+						DefaultID => $Setting{DefaultID},
+					);
+
+					if ($Reset) {
+						$SysConfigObject->ConfigurationDeploy(
+							Comments      => 'ModernSkin reset on uninstall.',
+							UserID        => 1,
+							Force         => 1,
+							DirtySettings => ['Loader::Agent::DefaultSelectedSkin'],
+						);
+					}
+				}
+			}
 		}
 	]]></CodeUninstall>
 </otrs_package>
